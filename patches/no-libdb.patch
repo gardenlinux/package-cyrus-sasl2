@@ -1,21 +1,36 @@
 Subject: Don't require libdb
 
-+++ a/debian/control
-@@ -14,7 +14,7 @@
+--- a/debian/control
++++ b/debian/control
+@@ -13,7 +13,6 @@
                 groff-base,
                 heimdal-multidev <!pkg.cyrus-sasl2.nogssapi>,
                 krb5-multidev <!pkg.cyrus-sasl2.nogssapi>,
 -               libdb-dev,
-+               libgdbm-dev,
+                liblmdb-dev,
                 libcrypt-dev,
                 libkrb5-dev <!pkg.cyrus-sasl2.nogssapi>,
-                libldap2-dev <!pkg.cyrus-sasl2.noldap>,
-+++ a/debian/rules
-@@ -94,6 +94,7 @@
- 	--enable-ntlm \
- 	--disable-passdss \
- 	$(CONFIGURE_SQL) \
-+	--with-dblib=gdbm \
- 	--with-sqlite3=/usr \
- 	--with-mysql=/usr \
- 	--with-pgsql=/usr \
+@@ -34,8 +33,7 @@
+ Section: utils
+ Architecture: any
+ Pre-Depends: ${misc:Pre-Depends}
+-Depends: db-util,
+-         libsasl2-2 (>= ${binary:Version}),
++Depends: libsasl2-2 (>= ${binary:Version}),
+          ${misc:Depends},
+          ${perl:Depends},
+          ${shlibs:Depends}
+--- a/debian/patches/series
++++ b/debian/patches/series
+@@ -2,7 +2,6 @@
+ 0002-Use-etc-sasldb2-instead-of-.-sasldb-in-the-testsuite.patch
+ 0003-Update-saslauthd.conf-location-in-documentation.patch
+ 0028-utils-Link-libcrypto.patch
+-0004-Migration-from-BerkeleyDB.patch
+ 0005-Fix-time-check.patch
+ 0006-Makefile.am-Set-date-in-man-pages.patch
+ 0008-Don-t-overwrite-PIC-objects-with-non-PIC-variant.patch
+--- a/debian/sasl2-bin.manpages
++++ b/debian/sasl2-bin.manpages
+@@ -1 +0,0 @@
+-debian/doc/cyrusbdb2current.8
